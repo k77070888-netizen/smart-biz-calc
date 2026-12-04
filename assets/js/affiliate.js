@@ -8,7 +8,7 @@
    ▶ 쿠팡 파트너스는 '상품별 바로가기 링크'를 그대로 넣으세요.
    ========================================================================== */
 window.SBC_AFFILIATE = {
-  version: "2026-11-25",
+  version: "2026-12-04",
 
   /* 실제 링크가 하나라도 연결되면 카드 아래에 자동으로 표시됩니다. */
   disclosure:
@@ -78,14 +78,19 @@ window.SBC_AFFILIATE = {
     }
   },
 
-  /* 엑셀 템플릿 — 스마트스토어 '에스앤비 제주' 오픈 후 상품 URL을 넣습니다. */
+  /* 엑셀 템플릿 — 스마트스토어 '에스앤비 제주'에서 2종 세트로 판매 중.
+     (단품은 스토어에 전시하지 않아 세트 상품 하나로만 연결합니다.) */
   templates: {
     storeName: "에스앤비 제주",
-    storeUrl: "",
+    storeUrl:
+      "https://smartstore.naver.com/snb_jeju?utm_source=calc&utm_medium=site&utm_campaign=templates",
     items: {
-      marginBook: { price: "9,900원", url: "" },
-      vatBook: { price: "9,900원", url: "" },
-      bundle: { price: "16,900원", url: "" }
+      bundle: {
+        price: "16,900원",
+        label: "스마트스토어에서 구매 (16,900원)",
+        url:
+          "https://smartstore.naver.com/snb_jeju/products/13895641444?utm_source=calc&utm_medium=site&utm_campaign=templates"
+      }
     }
   }
 };
@@ -155,7 +160,8 @@ window.SBC_AFFILIATE = {
         anyLive = true;
         node.innerHTML =
           '<a class="btn btn-primary" href="' + esc(url) +
-          '" target="_blank" rel="nofollow sponsored noopener">스마트스토어에서 구매</a>' +
+          '" target="_blank" rel="noopener">' +
+          esc(item.label || "스마트스토어에서 구매") + "</a>" +
           '<span class="tpl-status">판매 중</span>';
       } else {
         node.innerHTML =

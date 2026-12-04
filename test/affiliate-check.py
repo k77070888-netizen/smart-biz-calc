@@ -63,7 +63,7 @@ function setup() {
   nodes.group = [makeNode({ "data-affiliate-group": "margin" }, "margin"),
                  makeNode({ "data-affiliate-group": "material" }, "material")];
   nodes.note = [makeNode({ "data-affiliate-note": "" }, "note")];
-  nodes.tpl = [makeNode({ "data-template-link": "marginBook" }, "tpl")];
+  nodes.tpl = [makeNode({ "data-template-link": "bundle" }, "tpl")];
   nodes.price = [makeNode({ "data-template-price": "bundle" }, "price")];
 }
 """
@@ -86,8 +86,9 @@ def check(cond, label):
         fails.append(label)
 
 
-# 1) 링크 없음 상태 (실제 설정에서 제휴 링크만 비운 사본)
-EMPTY_SRC = re.sub(r'url: "https://link\.coupang\.com/a/[^"]*"', 'url: ""', SRC)
+# 1) 링크 없음 상태 (실제 설정에서 스마트스토어 상품 링크만 비운 사본)
+EMPTY_SRC = re.sub(r'url:\s*"https://link\.coupang\.com/a/[^"]*"', 'url: ""', SRC)
+EMPTY_SRC = re.sub(r'url:\s*\s*"https://smartstore\.naver\.com/[^"]*"', 'url: ""', EMPTY_SRC)
 ctx = run(EMPTY_SRC)
 check(ctx.eval("nodes.group[0].children.length") == 4, "마진 그룹 카드 4개")
 check(ctx.eval("nodes.group[1].children.length") == 4, "자재 그룹 카드 4개")
@@ -110,13 +111,13 @@ for gi in (0, 1):
 note = ctx.eval("nodes.note[0].textContent")
 check("쿠팡 파트너스" in note, "수수료 고지 표시")
 check("이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." in note, "필수 대가지급 문구")
-check(ctx.eval("nodes.tpl[0].innerHTML").find("btn-disabled") >= 0, "템플릿 링크가 없으면 비활성")
 
-# 3) 템플릿 링크를 채운 상태
-live_src = SRC.replace('marginBook: { price: "9,900원", url: "" }',
-                       'marginBook: { price: "9,900원", url: "https://smartstore.naver.com/snbjeju/products/1" }')
-ctx = run(live_src)
-check(ctx.eval("nodes.tpl[0].innerHTML").find("스마트스토어에서 구매") >= 0, "템플릿 구매 버튼 활성")
+# 3) 템플릿 링크가 채워진 현재 설정 (2종 세트 판매 중)
+ctx = run(SRC)
+tpl_html = ctx.eval("nodes.tpl[0].innerHTML")
+check(tpl_html.find("스마트스토어에서 구매 (16,900원)") >= 0, "템플릿 구매 버튼 활성 + 가격 라벨")
+check(tpl_html.find("https://smartstore.naver.com/snb_jeju/products/13895641444") >= 0, "스마트스토어 세트 상품 URL")
+check("btn-disabled" not in tpl_html, "판매 중에는 비활성 버튼 없음")
 
 if fails:
     print("❌ affiliate.js 검증 실패")
