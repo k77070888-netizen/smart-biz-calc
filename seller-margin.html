@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1d4ed8">
+<title>제주 0원 셀러 마진 계산기 — 추가배송비·반품비 실마진</title>
+<meta name="description" content="제주 추가배송비를 고객에게 0원으로 안내하고도 남는 실마진, 순마진율, 목표 마진 3,000원을 확보하는 권장 판매가를 바로 계산해 드립니다. 스마트스토어·쿠팡·G마켓 수수료 프리셋, 회원가입 없이 무료.">
+<link rel="canonical" href="https://k77070888-netizen.github.io/smart-biz-calc/seller-margin.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="스마트비즈 계산기">
+<meta property="og:title" content="제주 0원 셀러 마진 계산기 — 추가배송비·반품비 실마진">
+<meta property="og:description" content="제주 추가배송비를 고객에게 0원으로 안내하고도 남는 실마진, 순마진율, 목표 마진 3,000원을 확보하는 권장 판매가를 바로 계산해 드립니다. 스마트스토어·쿠팡·G마켓 수수료 프리셋, 회원가입 없이 무료.">
+<meta property="og:url" content="https://k77070888-netizen.github.io/smart-biz-calc/seller-margin.html">
+<meta property="og:image" content="https://k77070888-netizen.github.io/smart-biz-calc/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JZTQNS33D1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-JZTQNS33D1');
+</script>
+<!-- 공개 배포용 — smart-biz-calc 무료 도구. free.html 에서 make_public.py 가 만든다. -->
+<style>
+:root{
+  --bg:#eef2f8;
+  --card:#ffffff;
+  --ink:#0f172a;
+  --ink-2:#334155;
+  --muted:#475569;
+  --line:#64748b;
+  --line-soft:#d3dbe8;
+  --blue:#1d4ed8;
+  --blue-deep:#173fae;
+  --blue-soft:#e8efff;
+  --blue-line:#b3c7f2;
+  --navy:#0d1b35;
+  --navy-2:#182a4a;
+  --navy-muted:#bcc9e0;
+  --danger:#a61b13;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Pretendard","Pretendard Variable","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;
+  font-size:18px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  font-variant-numeric:tabular-nums;
+}
+.wrap{max-width:600px;margin:0 auto;padding:16px 14px calc(30px + env(safe-area-inset-bottom));}
+h1{margin:0;font-size:27px;line-height:1.28;font-weight:800;letter-spacing:-0.02em;word-break:keep-all;}
+.lead{margin:6px 0 0;font-size:17px;line-height:1.5;color:var(--ink-2);word-break:keep-all;}
+.lead strong{color:var(--ink);font-weight:800;}
+
+/* ---------- 입력 카드 ---------- */
+.card{background:var(--card);border-radius:20px;padding:16px 16px 18px;margin-top:14px;box-shadow:0 1px 2px rgba(15,23,42,.08),0 6px 20px rgba(15,23,42,.06);}
+.card h2{margin:0 0 10px;font-size:20px;line-height:1.4;font-weight:800;letter-spacing:-0.01em;}
+.field + .field{margin-top:12px;}
+.field label,.field .flabel{display:block;margin:0 0 6px;font-size:17px;line-height:1.4;font-weight:800;color:var(--ink);}
+.lab-sub{display:inline;margin-left:6px;font-size:14.5px;font-weight:600;color:var(--muted);}
+.inwrap{position:relative;}
+input.money,input.rate{
+  display:block;width:100%;height:58px;margin:0;padding:0 48px 0 14px;
+  border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);
+  font:inherit;font-size:24px;font-weight:800;line-height:1;
+  appearance:none;-webkit-appearance:none;
+}
+input.money::placeholder,input.rate::placeholder{color:#64748b;font-weight:600;}
+input.money:focus,input.rate:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(29,78,216,.22);}
+.unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:18px;font-weight:700;color:var(--muted);pointer-events:none;}
+
+.presets{display:flex;gap:8px;margin:0 0 8px;}
+.preset{
+  flex:1 1 0;min-width:0;min-height:52px;padding:5px 2px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);
+  font:inherit;font-size:16px;font-weight:800;line-height:1.2;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.preset .p-rate{font-size:13.5px;font-weight:700;color:var(--muted);line-height:1.2;}
+.preset[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff;}
+.preset[aria-pressed="true"] .p-rate{color:#dbe6ff;}
+.preset:active{transform:scale(.98);}
+.hint{margin:6px 0 0;font-size:14.5px;line-height:1.45;color:var(--muted);word-break:keep-all;}
+
+details.more{margin-top:14px;border:2px solid var(--line-soft);border-radius:14px;background:#f8fafc;}
+details.more > summary{
+  list-style:none;cursor:pointer;min-height:52px;padding:10px 12px;
+  display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;
+  -webkit-tap-highlight-color:transparent;
+}
+details.more > summary::-webkit-details-marker{display:none;}
+.more-title{font-size:17px;font-weight:800;color:var(--ink);display:inline-flex;align-items:center;gap:8px;}
+.chev{display:inline-block;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid var(--ink);transition:transform .15s;}
+details[open] .chev{transform:rotate(180deg);}
+.more-vals{flex-basis:100%;font-size:14.5px;font-weight:600;color:var(--muted);line-height:1.4;}
+.more-body{padding:2px 12px 14px;border-top:1px solid var(--line-soft);}
+.more-body .field{margin-top:12px;}
+
+/* ---------- 결과 카드 ---------- */
+.result{margin-top:14px;padding:16px 16px 14px;border-radius:22px;background:var(--navy);color:#fff;box-shadow:0 10px 28px rgba(13,27,53,.28);}
+.verdict{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;}
+.badge{
+  display:inline-flex;align-items:center;justify-content:center;min-width:80px;height:46px;padding:0 18px;
+  border-radius:999px;font-size:21px;font-weight:800;letter-spacing:.02em;line-height:1;white-space:nowrap;
+}
+.badge[hidden]{display:none;}
+.result[data-verdict="pass"] .badge{background:#7df0a8;color:#053a1d;}
+.result[data-verdict="warn"] .badge{background:#ffd75e;color:#3d2900;}
+.result[data-verdict="fail"] .badge{background:#ffb4ab;color:#540605;}
+.verdict-msg{flex:1 1 190px;margin:0;font-size:17px;line-height:1.4;font-weight:700;color:#e6edfa;word-break:keep-all;}
+
+.hero{margin-top:14px;}
+.hero-label{margin:0;font-size:17px;line-height:1.4;font-weight:700;color:var(--navy-muted);}
+.hero-num{margin:2px 0 0;font-size:46px;line-height:1.16;font-weight:800;letter-spacing:-0.02em;color:#7df0a8;word-break:keep-all;}
+.hero-num.long{font-size:34px;}
+.result[data-verdict="warn"] .hero-num{color:#ffd75e;}
+.result[data-verdict="fail"] .hero-num{color:#ffb4ab;}
+.result[data-verdict="none"] .hero-num{color:#cfd9ea;}
+.hero-sub{margin:6px 0 0;font-size:14.5px;line-height:1.5;color:var(--navy-muted);word-break:keep-all;}
+
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0;}
+.tile{min-width:0;padding:10px 12px 12px;border-radius:16px;background:var(--navy-2);}
+.tile.wide{grid-column:1 / -1;}
+.tile dt{margin:0;font-size:14.5px;line-height:1.35;font-weight:700;color:var(--navy-muted);}
+.tile dd{margin:2px 0 0;font-size:29px;line-height:1.2;font-weight:800;letter-spacing:-0.01em;color:#fff;white-space:nowrap;}
+.tile dd.long{font-size:22px;}
+.tile dd.tile-hint{margin:4px 0 0;font-size:14.5px;line-height:1.4;font-weight:600;color:var(--navy-muted);white-space:normal;word-break:keep-all;}
+
+details.breakdown{margin-top:14px;border-top:1px solid #2c4067;padding-top:10px;}
+details.breakdown > summary{
+  list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;
+  font-size:16.5px;font-weight:700;color:#dbe6fa;-webkit-tap-highlight-color:transparent;
+}
+details.breakdown > summary::-webkit-details-marker{display:none;}
+details.breakdown > summary .chev{border-top-color:#dbe6fa;}
+details.breakdown > summary .chev-holder{display:inline-flex;}
+.brows{margin-top:4px;}
+.brow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;font-size:16px;line-height:1.4;color:#c9d5ea;border-bottom:1px dashed #2c4067;}
+.brow b{color:#fff;font-weight:700;white-space:nowrap;}
+.brow.total{border-bottom:none;padding-top:9px;font-size:17px;font-weight:800;color:#fff;}
+.bnote{margin:8px 0 0;font-size:14px;line-height:1.55;color:#a9b8d3;word-break:keep-all;}
+.bnote.plain{padding:4px 0 2px;}
+
+/* ---------- 유료판 안내 배너 ---------- */
+.promo{margin-top:16px;background:var(--blue-soft);border:2px solid var(--blue-line);border-radius:20px;padding:16px 16px 14px;}
+.promo h2{margin:0 0 2px;font-size:20px;line-height:1.4;font-weight:800;color:var(--ink);letter-spacing:-0.01em;word-break:keep-all;}
+.promo-sub{margin:0 0 8px;font-size:16.5px;font-weight:800;color:#173fae;word-break:keep-all;}
+.promo ul{margin:0;padding-left:22px;font-size:17px;line-height:1.55;color:var(--ink);word-break:keep-all;}
+.promo li{margin:3px 0;}
+.promo .price{margin:10px 0 0;font-size:17px;font-weight:700;color:var(--ink);}
+.promo .price b{font-size:21px;font-weight:800;color:#173fae;}
+.promo .fineprint{margin:8px 0 0;font-size:14.5px;line-height:1.5;color:var(--muted);word-break:keep-all;}
+
+.foot{margin:16px 4px 0;font-size:14px;line-height:1.6;color:var(--muted);word-break:keep-all;}
+.foot p{margin:0 0 4px;}
+
+@media (max-width:360px){
+  .hero-num{font-size:40px;}
+  .tile dd{font-size:26px;}
+  .preset{font-size:15px;}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important;animation:none !important;}
+}
+
+/* 공개 배포판 상단 홈 링크 (make_public.py 가 넣는다) */
+.home{display:inline-flex;align-items:center;min-height:44px;margin:0 0 8px;padding:6px 14px 6px 11px;border:2px solid var(--line-soft);border-radius:999px;background:#fff;color:var(--ink-2);font-size:16px;font-weight:800;line-height:1.2;text-decoration:none;-webkit-tap-highlight-color:transparent;}
+.home:hover,.home:focus-visible{background:#f1f5f9;}
+.home:focus-visible{outline:3px solid var(--blue);outline-offset:2px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" href="index.html">← 스마트비즈 계산기 무료 도구</a>
+  <header>
+    <h1>제주 0원 셀러 마진 계산기</h1>
+    <p class="lead">판매가와 도매가만 넣으면 <strong>제주 0원으로 팔아도 남는 돈</strong>을 바로 보여 드려요.</p>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="h-form">
+      <h2 id="h-form">가격 넣기</h2>
+
+      <div class="field">
+        <label for="price">판매가 <span class="lab-sub">고객이 내는 돈</span></label>
+        <div class="inwrap"><input class="money" id="price" type="text" inputmode="numeric" autocomplete="off" value="39,000"><span class="unit">원</span></div>
+      </div>
+
+      <div class="field">
+        <label for="cost">도매가 <span class="lab-sub">사입 원가</span></label>
+        <div class="inwrap"><input class="money" id="cost" type="text" inputmode="numeric" autocomplete="off" value="18,000"><span class="unit">원</span></div>
+      </div>
+
+      <div class="field">
+        <span class="flabel" id="feeLabel">마켓 수수료율</span>
+        <div class="presets" role="group" aria-labelledby="feeLabel">
+          <button type="button" class="preset" data-rate="5.24" aria-pressed="true">스마트스토어<span class="p-rate">5.24%</span></button>
+          <button type="button" class="preset" data-rate="10.8" aria-pressed="false">쿠팡<span class="p-rate">10.8%</span></button>
+          <button type="button" class="preset" data-rate="8" aria-pressed="false">G마켓<span class="p-rate">8.0%</span></button>
+        </div>
+        <div class="inwrap"><input class="rate" id="feeRate" type="text" inputmode="decimal" autocomplete="off" value="5.24" aria-label="마켓 수수료율 (직접 입력, %)"><span class="unit">%</span></div>
+        <p class="hint">기본값은 네이버 스마트스토어 5.24%예요. 카테고리·등급마다 다르니 실제 요율로 바꿔 넣어 주세요.</p>
+      </div>
+
+      <details class="more" id="more">
+        <summary>
+          <span class="more-title">배송비·반품비·포장비 <span class="chev" aria-hidden="true"></span></span>
+          <span class="more-vals" id="moreVals">배송 3,000 · 제주 +3,000 · 반품 600 · 포장 0</span>
+        </summary>
+        <div class="more-body">
+          <div class="field">
+            <label for="shipBase">기본배송비 <span class="lab-sub">일반 지역 택배비</span></label>
+            <div class="inwrap"><input class="money" id="shipBase" type="text" inputmode="numeric" autocomplete="off" value="3,000"><span class="unit">원</span></div>
+          </div>
+          <div class="field">
+            <label for="shipJeju">제주 추가배송비 <span class="lab-sub">도매몰이 따로 물리는 돈</span></label>
+            <div class="inwrap"><input class="money" id="shipJeju" type="text" inputmode="numeric" autocomplete="off" value="3,000"><span class="unit">원</span></div>
+          </div>
+          <div class="field">
+            <label for="returnCost">반품 평균 비용 <span class="lab-sub">주문 1건에 나눠 잡는 몫</span></label>
+            <div class="inwrap"><input class="money" id="returnCost" type="text" inputmode="numeric" autocomplete="off" value="600"><span class="unit">원</span></div>
+          </div>
+          <div class="field">
+            <label for="pack">포장·기타비 <span class="lab-sub">박스·뽁뽁이 등</span></label>
+            <div class="inwrap"><input class="money" id="pack" type="text" inputmode="numeric" autocomplete="off" value="0"><span class="unit">원</span></div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section class="result" id="result" data-verdict="pass" aria-label="계산 결과">
+      <div class="verdict">
+        <span class="badge" id="badge">통과</span>
+        <p class="verdict-msg" id="verdictMsg" aria-live="polite">제주 0원으로 팔아도 3,000원 이상 남아요</p>
+      </div>
+      <div class="hero">
+        <p class="hero-label">제주 0원 판매 시 실마진</p>
+        <p class="hero-num" id="mJeju">12,356원</p>
+        <p class="hero-sub">고객에겐 제주 추가비 0원 — 도매몰이 물리는 제주 추가배송비까지 내가 낸다고 보고 계산해요.</p>
+      </div>
+      <dl class="metrics">
+        <div class="tile">
+          <dt>일반 지역 실마진</dt>
+          <dd id="mNormal">15,356원</dd>
+        </div>
+        <div class="tile">
+          <dt>순마진율</dt>
+          <dd id="rate">31.7%</dd>
+        </div>
+        <div class="tile wide">
+          <dt>목표 3,000원 권장 판매가</dt>
+          <dd id="rec">29,200원</dd>
+          <dd class="tile-hint" id="recHint">지금 판매가보다 9,800원 낮춰도 목표를 지켜요.</dd>
+        </div>
+      </dl>
+      <details class="breakdown" id="breakdown">
+        <summary>계산 내역 보기 <span class="chev" aria-hidden="true"></span></summary>
+        <div class="brows" id="brows"></div>
+        <p class="bnote">수수료 = 판매가 × 수수료율 (원 미만 반올림). 순마진율 = 제주 0원 판매 시 실마진 ÷ 판매가. 권장 판매가는 (도매가 + 배송비 + 제주 추가배송비 + 반품비 + 포장비 + 3,000원) ÷ (1 − 수수료율)을 100원 단위로 올림했어요.</p>
+      </details>
+    </section>
+
+    <aside class="promo" aria-labelledby="h-promo">
+      <h2 id="h-promo">상품이 여러 개라면 — 유료판 준비 중</h2>
+      <p class="promo-sub">셀러 마진 장부 — 상품 저장·비교 유료판</p>
+      <ul>
+        <li>상품명을 넣고 마진 계산 → <strong>목록에 저장·수정·삭제</strong></li>
+        <li><strong>비교 표</strong>로 한눈에 보고, 통과 / 주의 / 적자로 거르기</li>
+        <li>마진순·마진율순 정렬</li>
+        <li><strong>엑셀용 CSV 내보내기</strong> (한글 안 깨짐)</li>
+        <li>홈 화면에 추가해 오프라인에서도 실행</li>
+      </ul>
+      <p class="price">크몽 판매 예정 <b>15,000~19,000원</b></p>
+      <p class="fineprint">※ 이 무료 계산기는 계속 무료예요. 유료판은 아직 준비 중인 시안이라 결제·다운로드 버튼이 없어요. 판매를 시작하면 이곳에서 안내할게요.</p>
+    </aside>
+
+    <footer class="foot">
+      <p>계산 기준: 판매가 − 마켓 수수료 − 도매가 − 기본배송비 − 제주 추가배송비 − 반품 평균 비용 − 포장·기타비.</p>
+      <p>실제 정산은 마켓 요율·택배 계약·부가세에 따라 조금 다를 수 있어요. 입력한 숫자는 어디에도 저장·전송되지 않아요.</p>
+    </footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var TARGET = 3000;
+  var $ = function (id) { return document.getElementById(id); };
+
+  var els = {
+    price: $('price'), cost: $('cost'), feeRate: $('feeRate'),
+    shipBase: $('shipBase'), shipJeju: $('shipJeju'), returnCost: $('returnCost'), pack: $('pack'),
+    moreVals: $('moreVals'), result: $('result'), badge: $('badge'), verdictMsg: $('verdictMsg'),
+    mJeju: $('mJeju'), mNormal: $('mNormal'), rate: $('rate'), rec: $('rec'), recHint: $('recHint'),
+    brows: $('brows')
+  };
+  var presets = Array.prototype.slice.call(document.querySelectorAll('.preset'));
+
+  var VERDICT_MSG = {
+    pass: '제주 0원으로 팔아도 3,000원 이상 남아요',
+    warn: '본전은 넘지만 목표 3,000원에는 못 미쳐요',
+    fail: '제주 0원으로 팔면 오히려 손해예요'
+  };
+  var VERDICT_LABEL = { pass: '통과', warn: '주의', fail: '적자' };
+
+  function digitsOf(s) { return String(s == null ? '' : s).replace(/[^0-9]/g, ''); }
+  function readInt(el) {
+    var d = digitsOf(el.value);
+    if (d.length > 9) d = d.slice(0, 9);
+    return d === '' ? 0 : parseInt(d, 10);
+  }
+  function fmt(n) { return Math.round(n).toLocaleString('ko-KR'); }
+  function fmtWon(n) { return fmt(n) + '원'; }
+  function fmtSignedWon(n) { n = Math.round(n); return (n < 0 ? '\u2212' + fmt(-n) : fmt(n)) + '원'; }
+  function fmtRatePct(p) {
+    if (p === null || !isFinite(p)) return '\u2014';
+    var s = Math.abs(p).toFixed(1);
+    var neg = p < 0 && s !== '0.0';
+    return (neg ? '\u2212' : '') + s + '%';
+  }
+  function fmtRateNum(r) { return String(Math.round(r * 100) / 100); }
+  function parseRate(text) {
+    var s = String(text == null ? '' : text).replace(',', '.').replace(/[^0-9.]/g, '');
+    var parts = s.split('.');
+    if (parts.length > 2) s = parts[0] + '.' + parts.slice(1).join('');
+    if (s === '' || s === '.') return 0;
+    var v = parseFloat(s);
+    if (!isFinite(v) || v < 0) return 0;
+    if (v > 99.99) v = 99.99;
+    return v;
+  }
+  function marginAt(price, feeRate, costSum) {
+    return price - Math.round(price * feeRate / 100) - costSum;
+  }
+
+  function calc(v) {
+    var r = v.feeRate / 100;
+    var fee = Math.round(v.price * r);
+    var costSum = v.cost + v.shipBase + v.shipJeju + v.returnCost + v.pack;
+    var mJeju = v.price - fee - costSum;
+    var mNormal = mJeju + v.shipJeju;
+    var ratePct = v.price > 0 ? (mJeju / v.price * 100) : null;
+    var rec = null;
+    if (r < 1) {
+      rec = Math.ceil(((costSum + TARGET) / (1 - r)) / 100) * 100;
+      if (rec < 100) rec = 100;
+      var guard = 0;
+      while (rec - 100 >= 100 && marginAt(rec - 100, v.feeRate, costSum) >= TARGET) { rec -= 100; guard++; if (guard > 1000) break; }
+      guard = 0;
+      while (marginAt(rec, v.feeRate, costSum) < TARGET) { rec += 100; guard++; if (guard > 100000) break; }
+    }
+    var verdict;
+    if (mJeju >= TARGET) verdict = 'pass';
+    else if (mJeju >= 0) verdict = 'warn';
+    else verdict = 'fail';
+    return { fee: fee, costSum: costSum, mJeju: mJeju, mNormal: mNormal, ratePct: ratePct, rec: rec, verdict: verdict, hasPrice: v.price > 0 };
+  }
+
+  function collect() {
+    return {
+      price: readInt(els.price),
+      cost: readInt(els.cost),
+      feeRate: parseRate(els.feeRate.value),
+      shipBase: readInt(els.shipBase),
+      shipJeju: readInt(els.shipJeju),
+      returnCost: readInt(els.returnCost),
+      pack: readInt(els.pack)
+    };
+  }
+
+  function recHint(price, rec) {
+    if (rec === null) return '수수료율이 100% 이상이면 권장 판매가를 계산할 수 없어요.';
+    if (price <= 0) return '도매가·배송비·수수료율로 계산했어요.';
+    if (price > rec) return '지금 판매가보다 ' + fmt(price - rec) + '원 낮춰도 목표를 지켜요.';
+    if (price === rec) return '지금 판매가가 딱 권장가예요.';
+    return '지금 판매가보다 ' + fmt(rec - price) + '원 올려 주세요.';
+  }
+
+  function setNum(el, text, longAt) {
+    el.textContent = text;
+    el.classList.toggle('long', text.length >= longAt);
+  }
+
+  function renderBreakdown(v, res) {
+    if (!res.hasPrice) {
+      els.brows.innerHTML = '<p class="bnote plain">판매가를 넣으면 계산 내역이 여기에 나와요.</p>';
+      return;
+    }
+    function minus(n) { return n > 0 ? '\u2212' + fmtWon(n) : '0원'; }
+    var rows = [
+      ['판매가', fmtWon(v.price), false],
+      ['마켓 수수료 (' + fmtRateNum(v.feeRate) + '%)', minus(res.fee), false],
+      ['도매가', minus(v.cost), false],
+      ['기본배송비', minus(v.shipBase), false],
+      ['제주 추가배송비', minus(v.shipJeju), false],
+      ['반품 평균 비용', minus(v.returnCost), false],
+      ['포장·기타비', minus(v.pack), false],
+      ['\uFF1D 제주 0원 판매 시 실마진', fmtSignedWon(res.mJeju), true],
+      ['\uFF1D 일반 지역 실마진', fmtSignedWon(res.mNormal), true]
+    ];
+    var html = '';
+    for (var i = 0; i < rows.length; i++) {
+      html += '<div class="brow' + (rows[i][2] ? ' total' : '') + '"><span>' + rows[i][0] + '</span><b>' + rows[i][1] + '</b></div>';
+    }
+    els.brows.innerHTML = html;
+  }
+
+  function syncPresets(rate) {
+    for (var i = 0; i < presets.length; i++) {
+      var r = parseFloat(presets[i].getAttribute('data-rate'));
+      presets[i].setAttribute('aria-pressed', Math.abs(r - rate) < 1e-9 ? 'true' : 'false');
+    }
+  }
+
+  function update() {
+    var v = collect();
+    var res = calc(v);
+
+    els.moreVals.textContent = '배송 ' + fmt(v.shipBase) + ' · 제주 +' + fmt(v.shipJeju) + ' · 반품 ' + fmt(v.returnCost) + ' · 포장 ' + fmt(v.pack);
+
+    if (!res.hasPrice) {
+      els.result.setAttribute('data-verdict', 'none');
+      els.badge.hidden = true;
+      els.verdictMsg.textContent = '판매가를 넣으면 바로 판정해 드려요';
+      els.mJeju.textContent = '\u2014'; els.mJeju.classList.remove('long');
+      els.mNormal.textContent = '\u2014'; els.mNormal.classList.remove('long');
+      els.rate.textContent = '\u2014';
+    } else {
+      els.result.setAttribute('data-verdict', res.verdict);
+      els.badge.hidden = false;
+      els.badge.textContent = VERDICT_LABEL[res.verdict];
+      els.verdictMsg.textContent = VERDICT_MSG[res.verdict];
+      setNum(els.mJeju, fmtSignedWon(res.mJeju), 11);
+      setNum(els.mNormal, fmtSignedWon(res.mNormal), 8);
+      els.rate.textContent = fmtRatePct(res.ratePct);
+    }
+    if (res.rec === null) {
+      els.rec.textContent = '\u2014';
+      els.rec.classList.remove('long');
+    } else {
+      setNum(els.rec, fmtWon(res.rec), 8);
+    }
+    els.recHint.textContent = recHint(v.price, res.rec);
+    renderBreakdown(v, res);
+    syncPresets(v.feeRate);
+  }
+
+  function attachMoney(el) {
+    el.addEventListener('input', function () {
+      var raw = el.value || '';
+      var caret = (typeof el.selectionStart === 'number') ? el.selectionStart : raw.length;
+      var digitsBefore = raw.slice(0, caret).replace(/[^0-9]/g, '').length;
+      var d = raw.replace(/[^0-9]/g, '');
+      if (d.length > 9) d = d.slice(0, 9);
+      var shown = d === '' ? '' : parseInt(d, 10).toLocaleString('ko-KR');
+      el.value = shown;
+      if (document.activeElement === el && typeof el.setSelectionRange === 'function') {
+        var pos = 0, seen = 0;
+        while (pos < shown.length && seen < digitsBefore) {
+          if (/[0-9]/.test(shown.charAt(pos))) seen++;
+          pos++;
+        }
+        try { el.setSelectionRange(pos, pos); } catch (e) {}
+      }
+      update();
+    });
+  }
+  ['price', 'cost', 'shipBase', 'shipJeju', 'returnCost', 'pack'].forEach(function (id) { attachMoney(els[id]); });
+
+  els.feeRate.addEventListener('input', function () {
+    var s = String(els.feeRate.value).replace(',', '.').replace(/[^0-9.]/g, '');
+    var parts = s.split('.');
+    if (parts.length > 2) s = parts[0] + '.' + parts.slice(1).join('');
+    var m = s.match(/^\d{0,2}(\.\d{0,2})?/);
+    if (m) s = m[0];
+    if (parseFloat(s) > 99.99) s = '99.99';
+    els.feeRate.value = s;
+    update();
+  });
+
+  presets.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      els.feeRate.value = btn.getAttribute('data-rate');
+      update();
+    });
+  });
+
+  update();
+})();
+</script>
+<!-- 네이버 애널리틱스 -->
+<script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script>
+<script type="text/javascript">
+  if(!wcs_add) var wcs_add = {};
+  wcs_add["wa"] = "8b39830e1f74c0";
+  if(window.wcs) { wcs_do(); }
+</script>
+</body>
+</html>
