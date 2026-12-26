@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#1d4ed8">
+<meta name="theme-color" content="#0f172a">
 <title>영어 한글 발음기 — 영어 소리 한글로 읽기 + 한글→영어 표현</title>
 <meta name="description" content="영어 단어나 짧은 문장을 넣으면 읽는 소리를 한글로 보여 드립니다. 예: good morning → 굿 모닝. 반대로 한글로 안녕하세요·얼마예요를 넣으면 영어 표현과 한글 발음을 함께 보여 드려요. 2만 개가 넘는 짧은 한국어 뜻과 소리 듣기까지, 회원가입 없이 무료로.">
 <link rel="canonical" href="https://k77070888-netizen.github.io/smart-biz-calc/en-ko.html">
@@ -19,6 +19,13 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<!-- PWA: 홈 화면에 추가(앱처럼 설치) · 오프라인 실행 -->
+<link rel="manifest" href="./en-ko-manifest.json">
+<link rel="apple-touch-icon" href="./en-ko-icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="한영발음기">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <!-- Google Analytics (GA4) -->
@@ -231,6 +238,18 @@ footer .attr{margin:2px 0 6px;font-size:13.5px;line-height:1.5;color:#64748b;}
 .home{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:0 0 10px;padding:6px 14px 6px 11px;border:2px solid var(--line-soft);border-radius:999px;background:#fff;color:var(--ink2);font-size:16px;font-weight:800;text-decoration:none;}
 .home:hover,.home:focus-visible{background:#f1f5f9;}
 .home:focus-visible{outline:3px solid var(--blue);outline-offset:2px;}
+/* ── 앱으로 설치 (PWA) — 버튼은 공개 배포판에만 들어간다(build/make_public.py) ── */
+.install-row{display:flex;justify-content:center;margin:22px 0 0;}
+.install-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:52px;padding:10px 22px;border:2px solid var(--navy);border-radius:999px;
+  background:#fff;color:var(--navy);font:inherit;font-size:18px;font-weight:900;line-height:1.2;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.install-btn:active{background:#e6ecf6;}
+.install-btn.ready{background:var(--blue);border-color:var(--blue);color:#fff;}
+.install-btn.is-installed{border-color:#16a34a;background:#f0fdf4;color:#166534;cursor:default;}
+.install-btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px;}
 .toast{
   position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);
   background:#0f172a;color:#fff;font-size:18px;font-weight:800;padding:13px 20px;border-radius:14px;
@@ -367,6 +386,8 @@ footer .attr{margin:2px 0 6px;font-size:13.5px;line-height:1.5;color:#64748b;}
       </section>
     </div>
   </main>
+
+  <p class="install-row" id="install-row"><button type="button" class="install-btn" id="btn-install">📱 앱으로 설치하기</button></p>
 
   <footer>
     <p>발음 사전: CMU Pronouncing Dictionary (Carnegie Mellon University, BSD 라이선스) 35,049단어 · 예외 보정 376개 · 뜻 20,260개 (직접 작성 774 + 공개 사전 19,486) · 한글→영어 표현 직접 작성 100개</p>
@@ -1533,6 +1554,62 @@ if (typeof module !== 'undefined' && module.exports) module.exports = PhonEngine
   $q.focus();
 })();
 
+</script>
+<!-- PWA: 설치 버튼(beforeinstallprompt → 원터치 설치 / 미지원 → 브라우저 메뉴 안내) + 서비스워커 -->
+<script>
+(function () {
+  var btn = document.getElementById('btn-install');
+  var toastEl = document.getElementById('toast');
+  var promptEvent = null;
+  var tipTimer = null;
+  function tip(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if (tipTimer) clearTimeout(tipTimer);
+    tipTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2800);
+  }
+  var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  function markInstalled() {
+    btn.textContent = '✅ 앱으로 설치됨';
+    btn.classList.add('is-installed');
+    btn.classList.remove('ready');
+  }
+  if (btn) {
+    if (standalone) markInstalled();
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      promptEvent = e;
+      btn.classList.add('ready');
+    });
+    window.addEventListener('appinstalled', function () {
+      promptEvent = null;
+      markInstalled();
+      tip('홈 화면에 앱으로 설치했어요');
+    });
+    btn.addEventListener('click', function () {
+      if (standalone) { tip('이미 앱처럼 열려 있어요'); return; }
+      if (btn.classList.contains('is-installed')) { tip('이미 홈 화면에 설치되어 있어요'); return; }
+      if (promptEvent) {
+        var p = promptEvent;
+        promptEvent = null;
+        p.prompt();
+        if (p.userChoice && p.userChoice.then) {
+          p.userChoice.then(function (r) {
+            tip(r && r.outcome === 'accepted' ? '홈 화면에 설치했어요' : '설치를 취소했어요 — 나중에 다시 누를 수 있어요');
+          });
+        }
+        return;
+      }
+      tip('브라우저 메뉴(⋮ 또는 공유) → 홈 화면에 추가를 눌러 주세요');
+    });
+  }
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./en-ko-sw.js').catch(function () {});
+    });
+  }
+})();
 </script>
 <!-- 네이버 애널리틱스 -->
 <script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script>

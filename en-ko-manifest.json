@@ -1,0 +1,33 @@
+{
+  "name": "영어↔한글 발음기 · 표현 사전",
+  "short_name": "한영발음기",
+  "description": "영어를 한글 발음으로, 한글을 영어 표현으로 — 인터넷 없이 무료",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./en-ko.html",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#0f172a",
+  "background_color": "#eef2f8",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "./en-ko-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./en-ko-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./en-ko-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
