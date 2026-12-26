@@ -1139,6 +1139,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = PhonEngine
 
   $tabEnko.addEventListener('click', function () { setTab('enko'); });
   $tabKoen.addEventListener('click', function () { setTab('koen'); });
+
+  /* ── 자동 탭 전환 — 반대쪽 문자만 넣었을 때 ─────────────────────
+     · 영어 → 한글 탭에 한글만(영문자 0개) 넣고 찾으면 → 한글 → 영어 탭으로 옮겨 바로 찾는다
+     · 한글 → 영어 탭에 영문만(한글 0개) 넣고 찾으면 → 영어 → 한글 탭으로 옮겨 바로 바꾼다
+     · 섞인 입력("good 안녕")은 기존 탭 그대로 */
+  var HANGUL_ANY = /[가-힣ㄱ-ㅎㅏ-ㅣ]/;
+  var LATIN_ANY = /[A-Za-z]/;
+  function isHangulOnly(s) { return HANGUL_ANY.test(s) && !LATIN_ANY.test(s); }
+  function isLatinOnly(s) { return LATIN_ANY.test(s) && !HANGUL_ANY.test(s); }
   [$tabEnko, $tabKoen].forEach(function (tab) {
     tab.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
@@ -1483,6 +1492,19 @@ if (typeof module !== 'undefined' && module.exports) module.exports = PhonEngine
   $formKo.addEventListener('submit', function (e) {
     e.preventDefault();
     if (koenTimer) clearTimeout(koenTimer);
+    var v = $qKo.value.trim();
+    if (isLatinOnly(v)) {
+      // 한글 → 영어 탭에 영어만 넣었으면 영어 → 한글 탭으로 옮겨 바로 바꾼다
+      $qKo.value = '';
+      $resultKo.hidden = true;
+      $revList.innerHTML = '';
+      lastRevItems = [];
+      $q.value = v;
+      setTab('enko');
+      convert(v);
+      toast('영어 입력을 감지해 영어 → 한글 탭으로 전환했어요');
+      return;
+    }
     runKoSearch($qKo.value);
   });
 
@@ -1491,6 +1513,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = PhonEngine
     koenTimer = setTimeout(function () {
       var v = $qKo.value.trim();
       if (!v) { $resultKo.hidden = true; return; }
+      if (isLatinOnly(v)) return;   // 영문만 — 찾기 버튼을 누르면 영어 → 한글 탭으로 넘어간다
       runKoSearch(v);
     }, 260);
   }
@@ -1521,6 +1544,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = PhonEngine
   /* ------------------------------------------------------------ 연결 */
   $form.addEventListener('submit', function (e) {
     e.preventDefault();
+    var v = $q.value.trim();
+    if (isHangulOnly(v)) {
+      // 영어 → 한글 탭에 한글만 넣었으면 한글 → 영어 탭으로 옮겨 바로 찾는다
+      $q.value = '';
+      $qKo.value = v;
+      setTab('koen');
+      runKoSearch(v);
+      toast('한글 입력을 감지해 한글 → 영어 탭으로 전환했어요');
+      return;
+    }
     convert($q.value);
   });
 
