@@ -7,7 +7,7 @@
  *   - 다른 계산기 페이지·외부 요청(글꼴·통계)은 가로채지 않는다
  * 수정한 뒤에는 아래 VERSION 을 en-ko-v2 처럼 올린다. 예전 캐시는 activate 에서 지워진다.
  */
-var VERSION = 'en-ko-v1';
+var VERSION = 'en-ko-v2';
 var PRECACHE = [
   './en-ko.html',
   './en-ko-manifest.json',
