@@ -88,6 +88,7 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none !important}
+.sr-only{position:absolute !important;width:1px !important;height:1px !important;margin:-1px !important;padding:0 !important;overflow:hidden !important;clip:rect(0 0 0 0) !important;white-space:nowrap !important;border:0 !important;}
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0;background:var(--bg);color:var(--ink);
@@ -96,29 +97,29 @@ body{
   -webkit-font-smoothing:antialiased;
   word-break:keep-all;
 }
-.wrap{max-width:620px;margin:0 auto;padding:18px 14px calc(34px + env(safe-area-inset-bottom));}
-h1{margin:0;font-size:30px;line-height:1.25;font-weight:900;letter-spacing:-0.02em;}
-.lead{margin:8px 0 0;font-size:18px;line-height:1.5;color:var(--ink2);}
+.wrap{max-width:620px;margin:0 auto;padding:10px 14px calc(34px + env(safe-area-inset-bottom));}
+h1{margin:0;font-size:25px;line-height:1.2;font-weight:900;letter-spacing:-0.02em;}
+.lead{margin:2px 0 0;font-size:14.5px;line-height:1.4;color:var(--ink2);font-weight:600;}
 .lead strong{color:var(--ink);font-weight:900;}
 
 /* ── 2탭 전환 (영어 → 한글 발음 / 한글 → 영어 표현) ───────── */
-.tabs{display:flex;gap:8px;margin-top:16px;padding:6px;border-radius:20px;background:#dbe3f0;}
+.tabs{display:flex;gap:6px;margin-top:10px;padding:4px;border-radius:16px;background:#dbe3f0;}
 .tab{
-  flex:1 1 0;min-width:0;min-height:64px;padding:8px 6px;border:3px solid transparent;border-radius:15px;
-  background:transparent;color:#2a3a55;font:inherit;font-size:19px;font-weight:900;line-height:1.22;
+  flex:1 1 0;min-width:0;min-height:60px;padding:6px 4px;border:3px solid transparent;border-radius:13px;
+  background:transparent;color:#2a3a55;font:inherit;font-size:18px;font-weight:900;line-height:1.2;
   cursor:pointer;-webkit-tap-highlight-color:transparent;
 }
 .tab[aria-selected="true"]{background:var(--blue);color:#fff;box-shadow:0 4px 12px rgba(29,78,216,.32);}
 .tab[aria-selected="false"]:active{background:#c9d5ea;}
 
 /* ── 입력 ─────────────────────────────── */
-.card{background:var(--card);border-radius:20px;padding:16px;margin-top:16px;
+.card{background:var(--card);border-radius:18px;padding:12px;margin-top:10px;
   box-shadow:0 1px 2px rgba(15,23,42,.08),0 6px 20px rgba(15,23,42,.06);}
 label.field-label{display:block;font-size:18px;font-weight:800;margin:0 0 8px;}
 .inrow{position:relative;}
 #q, #q-ko{
-  display:block;width:100%;height:66px;margin:0;padding:0 62px 0 16px;
-  border:3px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);
+  display:block;width:100%;height:60px;margin:0;padding:0 56px 0 14px;
+  border:3px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);
   font:inherit;font-size:26px;font-weight:800;line-height:1;
   appearance:none;-webkit-appearance:none;
 }
@@ -133,57 +134,61 @@ label.field-label{display:block;font-size:18px;font-weight:800;margin:0 0 8px;}
 #q::placeholder, #q-ko::placeholder{color:#5b6b85;font-weight:600;font-size:22px;}
 #q:focus, #q-ko:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(29,78,216,.25);}
 #btn-clear, #btn-clear-ko{
-  position:absolute;right:9px;top:50%;transform:translateY(-50%);
+  position:absolute;right:7px;top:50%;transform:translateY(-50%);
   width:44px;height:44px;border:0;border-radius:50%;background:#e6ecf6;color:#1f2d45;
   font-size:22px;font-weight:900;cursor:pointer;
 }
 #btn-clear:active, #btn-clear-ko:active{background:#d3dcec;}
+/* 입력창 바로 아래 한 줄 안내 (긴 설명은 맨 아래 「이렇게 쓰세요」에) */
+.q-help{margin:7px 2px 0;font-size:15px;line-height:1.4;font-weight:700;color:#475569;}
 /* 주요 버튼 — --fit 은 app.js 가 글자가 한 줄을 넘으면 조금씩 줄여 맞춘다(큰 글씨 설정 대응) */
 .go{
   display:flex;align-items:center;justify-content:center;
-  width:100%;min-height:62px;margin-top:12px;padding:8px 12px;border:0;border-radius:16px;
-  background:var(--blue);color:#fff;font:inherit;font-size:calc(23px * var(--fit,1));font-weight:900;
+  width:100%;min-height:54px;margin-top:10px;padding:6px 12px;border:0;border-radius:14px;
+  background:var(--blue);color:#fff;font:inherit;font-size:calc(22px * var(--fit,1));font-weight:900;
   line-height:1.2;letter-spacing:-0.01em;white-space:nowrap;cursor:pointer;
   -webkit-tap-highlight-color:transparent;
 }
 .go:active{background:var(--blue-deep);}
 :focus-visible{outline:4px solid var(--focus);outline-offset:3px;}
 
-/* ── 예시 칩 ───────────────────────────── */
-.chips{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0 0;}
+/* ── 예시 칩 (결과 카드 아래 — 답이 먼저 보이게) ────── */
+.chips-wrap{margin-top:16px;}
+.chips-title{margin:0 2px 7px;font-size:15px;line-height:1.35;font-weight:800;color:var(--muted);}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;}
 .chip{
-  min-height:48px;padding:8px 15px;border:2px solid var(--line);border-radius:999px;
+  min-height:46px;padding:6px 14px;border:2px solid var(--line);border-radius:999px;
   background:#fff;color:var(--ink);font:inherit;font-size:17px;font-weight:800;cursor:pointer;
 }
 .chip:active{background:#e8efff;border-color:var(--blue);}
 
 /* ── 결과 ─────────────────────────────── */
-.result{margin-top:16px;padding:18px 16px 16px;border-radius:22px;background:var(--navy);color:#fff;
-  box-shadow:0 10px 28px rgba(13,27,53,.28);}
-.r-en{margin:0;font-size:21px;line-height:1.35;font-weight:700;color:#c9d6ee;letter-spacing:.01em;}
+.result{margin-top:12px;padding:14px 14px 14px;border-radius:20px;background:var(--navy);color:#fff;
+  box-shadow:0 10px 28px rgba(13,27,53,.28);scroll-margin-top:8px;}
+.r-en{margin:0;font-size:20px;line-height:1.3;font-weight:700;color:#c9d6ee;letter-spacing:.01em;}
 .r-ko{
-  margin:6px 0 0;font-size:42px;line-height:1.28;font-weight:900;letter-spacing:.01em;
+  margin:4px 0 0;font-size:42px;line-height:1.25;font-weight:900;letter-spacing:.01em;
   color:var(--mint);
 }
 .result[data-long="1"] .r-ko{font-size:36px;}
 .result[data-long="2"] .r-ko{font-size:31px;}
-.r-mean{margin:10px 0 0;font-size:22px;line-height:1.45;font-weight:800;color:#ffffff;}
+.r-mean{margin:8px 0 0;font-size:21px;line-height:1.4;font-weight:800;color:#ffffff;}
 .r-mean.none{color:#ffd9a8;font-weight:700;font-size:19px;}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0;}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin:13px 0 0;}
 .act{
-  flex:1 1 40%;min-height:58px;padding:10px 12px;border:2px solid #40587f;border-radius:16px;
-  background:var(--navy2);color:#fff;font:inherit;font-size:19px;font-weight:900;cursor:pointer;
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  flex:1 1 40%;min-height:54px;padding:8px 10px;border:2px solid #40587f;border-radius:15px;
+  background:var(--navy2);color:#fff;font:inherit;font-size:18px;font-weight:900;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
   -webkit-tap-highlight-color:transparent;
 }
 .act:active{background:#233759;}
 .act[aria-pressed="true"]{background:#2f6b45;border-color:#5fd58f;color:#e7fff0;}
 .act.small{flex:1 1 100%;}
-.note{margin:12px 0 0;font-size:16.5px;line-height:1.5;color:var(--navy-muted);}
+.note{margin:10px 0 0;font-size:16px;line-height:1.45;color:var(--navy-muted);}
 .note.warn{color:#ffd9a8;}
-details.words{margin-top:12px;border-top:1px solid #33486e;padding-top:10px;}
+details.words{margin-top:10px;border-top:1px solid #33486e;padding-top:8px;}
 details.words > summary{
-  min-height:52px;display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;
+  min-height:48px;display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;
   font-size:18px;font-weight:900;color:#dfe8f8;
 }
 details.words > summary::-webkit-details-marker{display:none;}
@@ -197,12 +202,12 @@ details.words .w-meaning.none{color:#f0c48b;}
 
 /* ── 한글 → 영어 표현 (역방향 결과 카드) ──────── */
 .rev-honest{
-  margin:14px 2px 0;padding:11px 14px;border-radius:14px;
+  margin:12px 2px 0;padding:8px 12px;border-radius:12px;
   background:#fff7dc;border:2px solid #edcd6a;color:#4a3a06;
-  font-size:16.5px;font-weight:800;line-height:1.45;
+  font-size:15px;font-weight:800;line-height:1.4;
 }
-.revresult{margin-top:14px;}
-.rev-summary{margin:0 4px 10px;font-size:18px;font-weight:900;line-height:1.4;color:var(--ink2);}
+.revresult{margin-top:12px;scroll-margin-top:8px;}
+.rev-summary{margin:0 4px 8px;font-size:18px;font-weight:900;line-height:1.4;color:var(--ink2);}
 .rev-summary b{color:var(--ink);}
 .revlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;}
 .rcard{
@@ -227,27 +232,27 @@ details.words .w-meaning.none{color:#f0c48b;}
 .rev-more{margin:10px 4px 0;font-size:16px;line-height:1.5;color:var(--muted);}
 
 /* ── 문장 번역 (결과 영역 안에만 나온다 · 평소 단어 화면은 그대로) ── */
-.tr{margin-top:14px;padding:13px 12px 12px;border-radius:16px;background:#182a4a;border:2px solid #33486e;}
+.tr{margin-top:12px;padding:11px 11px 10px;border-radius:15px;background:#182a4a;border:2px solid #33486e;}
 .tr-top{display:flex;flex-wrap:wrap;align-items:center;gap:7px;}
 .tr-label{display:inline-block;padding:3px 10px 4px;border-radius:999px;background:var(--amber);color:#0d1b35;font-size:15.5px;font-weight:900;line-height:1.3;}
 .tr-dir{font-size:15.5px;font-weight:800;color:#c3cfe4;}
-.tr-src{margin:8px 0 0;font-size:16.5px;line-height:1.4;font-weight:700;color:#c9d6ee;overflow-wrap:anywhere;}
-.tr-result{margin:8px 0 0;font-size:30px;line-height:1.3;font-weight:900;color:#ffffff;letter-spacing:-0.005em;overflow-wrap:anywhere;}
+.tr-src{margin:6px 0 0;font-size:16.5px;line-height:1.35;font-weight:700;color:#c9d6ee;overflow-wrap:anywhere;}
+.tr-result{margin:6px 0 0;font-size:30px;line-height:1.28;font-weight:900;color:#ffffff;letter-spacing:-0.005em;overflow-wrap:anywhere;}
 .tr[data-long="1"] .tr-result{font-size:26px;}
 .tr[data-long="2"] .tr-result{font-size:22px;}
 .tr-state{margin:8px 0 0;font-size:16.5px;line-height:1.5;font-weight:800;color:#ffd9a8;}
 .tr-state.loading{color:#c3cfe4;font-weight:700;}
-.tr-actions{margin-top:12px;gap:8px;}
-.tr-actions .act{font-size:18px;min-height:56px;padding:8px 10px;flex:1 1 100%;}
-.tr-ext{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.tr-actions{margin-top:10px;gap:8px;}
+.tr-actions .act{font-size:17px;min-height:50px;padding:6px 8px;flex:1 1 40%;}
+.tr-ext{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
 .tr-link{
-  flex:1 1 42%;display:inline-flex;align-items:center;justify-content:center;min-height:50px;
-  padding:8px 8px;border:2px solid #40587f;border-radius:14px;background:transparent;color:#dfe8f8;
-  font-size:16px;font-weight:800;line-height:1.25;text-align:center;text-decoration:none;
+  flex:1 1 42%;display:inline-flex;align-items:center;justify-content:center;min-height:46px;
+  padding:6px 8px;border:2px solid #40587f;border-radius:13px;background:transparent;color:#dfe8f8;
+  font-size:15.5px;font-weight:800;line-height:1.25;text-align:center;text-decoration:none;
   -webkit-tap-highlight-color:transparent;
 }
 .tr-link:active{background:#233759;}
-.tr-note{margin:10px 0 0;font-size:14.5px;line-height:1.45;color:#b6c5de;}
+.tr-note{margin:8px 0 0;font-size:14px;line-height:1.4;color:#b6c5de;}
 /* 아는 단어 하나만 찾았을 때 — 결과 카드 맨 아래 작은 버튼 */
 .tr-more{
   display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin-top:10px;padding:6px 10px;
@@ -261,7 +266,7 @@ details.words .w-meaning.none{color:#f0c48b;}
 #result-ko .tr-more:active{background:#e8efff;}
 
 /* ── 최근 검색 ─────────────────────────── */
-.recent{margin-top:20px;}
+.recent{margin-top:16px;}
 .recent h2{margin:0 0 8px;font-size:19px;font-weight:900;color:var(--ink2);}
 .recent ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:9px;}
 .recent li{display:contents;}
@@ -273,14 +278,14 @@ details.words .w-meaning.none{color:#f0c48b;}
 .recent .empty{margin:0;font-size:17px;color:var(--muted);}
 
 /* ── 안내·바닥 ─────────────────────────── */
-.helpbox{margin-top:22px;padding:14px 16px;border:2px solid var(--line-soft);border-radius:16px;background:#f8fafc;}
+.helpbox{margin-top:18px;padding:12px 14px;border:2px solid var(--line-soft);border-radius:16px;background:#f8fafc;}
 .helpbox h2{margin:0 0 6px;font-size:18px;font-weight:900;}
 .helpbox p{margin:6px 0 0;font-size:16.5px;line-height:1.5;color:var(--ink2);}
 footer{margin-top:22px;font-size:15px;line-height:1.55;color:#5b6b85;}
 footer a{color:#1d4ed8;}
 footer .attr{margin:2px 0 6px;font-size:13.5px;line-height:1.5;color:#64748b;}
 /* 공개 배포판 상단 홈 링크 (build/make_public.py 가 넣는다) */
-.home{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:0 0 10px;padding:6px 14px 6px 11px;border:2px solid var(--line-soft);border-radius:999px;background:#fff;color:var(--ink2);font-size:16px;font-weight:800;text-decoration:none;}
+.home{display:inline-flex;align-items:center;gap:5px;min-height:44px;margin:0 0 3px;padding:4px 12px 4px 10px;border:2px solid var(--line-soft);border-radius:999px;background:#fff;color:var(--ink2);font-size:14.5px;font-weight:800;text-decoration:none;}
 .home:hover,.home:focus-visible{background:#f1f5f9;}
 .home:focus-visible{outline:3px solid var(--blue);outline-offset:2px;}
 /* ── 앱으로 설치 (PWA) — 버튼은 공개 배포판에만 들어간다(build/make_public.py) ── */
@@ -306,12 +311,14 @@ footer .attr{margin:2px 0 6px;font-size:13.5px;line-height:1.5;color:#64748b;}
 }
 .toast.show{opacity:1;transform:translateY(0);}
 @media (max-width:360px){
-  h1{font-size:27px}
+  h1{font-size:23px}
+  .lead{font-size:13.5px}
   .tab{font-size:16px;min-height:60px;padding:6px 3px;}
-  #q, #q-ko{font-size:23px;height:62px}
+  #q, #q-ko{font-size:23px;height:58px}
   .r-ko{font-size:34px}
   .act{flex:1 1 100%}
   .rcard .act{flex:1 1 28%;font-size:15.5px;min-height:52px;}
+  .tr-actions .act{flex:1 1 100%;}
   .rcard .r-en2{font-size:27px;}
   .rcard .r-ko2{font-size:34px;}
   .tr-result{font-size:27px;}
@@ -325,9 +332,9 @@ footer .attr{margin:2px 0 6px;font-size:13.5px;line-height:1.5;color:#64748b;}
 
   <a class="home" href="index.html">← 스마트비즈 계산기 무료 도구</a>
 
-  <header>
+  <header class="top">
     <h1>영어 발음 한글</h1>
-    <p class="lead"><strong>영어 → 한글 발음</strong>과 <strong>한글 → 영어 표현</strong>을<br>한 화면에서. 뜻·소리 듣기·문장 번역까지 함께 됩니다. 단어 찾기는 인터넷 없이도 무료.</p>
+    <p class="lead">영어 소리를 한글로 · 한글은 영어 표현으로 · 뜻·번역까지</p>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="찾는 방향">
@@ -338,26 +345,15 @@ footer .attr{margin:2px 0 6px;font-size:13.5px;line-height:1.5;color:#64748b;}
   <main>
     <div id="panel-enko" role="tabpanel" aria-labelledby="tab-enko">
       <form id="form" class="card" role="search" autocomplete="off">
-        <label class="field-label" for="q">영어 단어나 짧은 문장</label>
+        <label class="field-label sr-only" for="q">영어 단어나 짧은 문장</label>
         <div class="inrow">
           <input id="q" name="q" type="search" inputmode="text" enterkeyhint="search"
                  autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
                  placeholder="예: good morning" aria-describedby="q-help">
           <button id="btn-clear" type="button" aria-label="입력 지우기">✕</button>
         </div>
-        <p id="q-help" class="note" style="color:#475569">영어만 넣어 주세요. 문장(2단어 이상)은 뜻 번역도 함께 보여 드려요.</p>
+        <p id="q-help" class="q-help">영어만 넣으세요 · 2단어 이상은 번역도 함께</p>
         <button class="go" type="submit">한글로 바꾸기</button>
-
-        <div class="chips" id="chips-en" role="group" aria-label="예시 표현">
-          <button class="chip" type="button" data-word="good morning">good morning</button>
-          <button class="chip" type="button" data-word="thank you">thank you</button>
-          <button class="chip" type="button" data-word="how much is this">how much is this</button>
-          <button class="chip" type="button" data-word="excuse me">excuse me</button>
-          <button class="chip" type="button" data-word="sign in">sign in</button>
-          <button class="chip" type="button" data-word="password">password</button>
-          <button class="chip" type="button" data-word="checkout">checkout</button>
-          <button class="chip" type="button" data-word="where is the restroom">where is the restroom</button>
-        </div>
       </form>
 
       <section id="result" class="result" aria-live="polite" hidden>
@@ -365,15 +361,10 @@ footer .attr{margin:2px 0 6px;font-size:13.5px;line-height:1.5;color:#64748b;}
         <p class="r-ko" id="r-ko"></p>
         <p class="r-mean" id="r-mean"></p>
 
-        <div class="actions">
-          <button class="act" id="btn-speak" type="button">🔊 소리 듣기</button>
-          <button class="act" id="btn-slow" type="button" aria-pressed="false">🐢 천천히</button>
-          <button class="act small" id="btn-copy" type="button">📋 한글 발음 복사</button>
-        </div>
-
         <div id="note"></div>
 
-        <!-- 문장 번역 — 문장(2단어 이상)·사전에 없는 말일 때만 결과 영역 안에 보인다 -->
+        <!-- 문장 번역 — 문장(2단어 이상)·사전에 없는 말일 때만 결과 영역 안에 보인다.
+             (2026-12-30) 답을 먼저 보여 주려고 번역 카드를 버튼 줄 위로 올렸다 -->
         <div class="tr" id="trbox" hidden>
           <div class="tr-top">
             <span class="tr-label">🌐 문장 번역</span>
@@ -393,12 +384,33 @@ footer .attr{margin:2px 0 6px;font-size:13.5px;line-height:1.5;color:#64748b;}
           <p class="tr-note">온라인일 때 무료 번역(MyMemory)으로 불러오며, 일일 요청 제한이 있을 수 있습니다.</p>
         </div>
 
+        <div class="actions" id="actions-main">
+          <button class="act" id="btn-speak" type="button">🔊 소리 듣기</button>
+          <button class="act" id="btn-slow" type="button" aria-pressed="false">🐢 천천히</button>
+          <button class="act small" id="btn-copy" type="button">📋 한글 발음 복사</button>
+        </div>
+
         <details class="words" id="words-box" hidden>
           <summary>단어별로 보기</summary>
           <ul id="words-list"></ul>
         </details>
 
         <button class="tr-more" id="btn-tr-more" type="button" hidden>🌐 문장 번역</button>
+      </section>
+
+      <!-- 예시 표현은 결과 카드 아래로 (2026-12-30) — 답이 먼저 보이게 -->
+      <section class="chips-wrap" aria-labelledby="chips-en-title">
+        <h2 class="chips-title" id="chips-en-title">예시 표현 — 누르면 바로 찾아요</h2>
+        <div class="chips" id="chips-en" role="group" aria-label="예시 표현">
+          <button class="chip" type="button" data-word="good morning">good morning</button>
+          <button class="chip" type="button" data-word="thank you">thank you</button>
+          <button class="chip" type="button" data-word="how much is this">how much is this</button>
+          <button class="chip" type="button" data-word="excuse me">excuse me</button>
+          <button class="chip" type="button" data-word="sign in">sign in</button>
+          <button class="chip" type="button" data-word="password">password</button>
+          <button class="chip" type="button" data-word="checkout">checkout</button>
+          <button class="chip" type="button" data-word="where is the restroom">where is the restroom</button>
+        </div>
       </section>
 
       <section class="recent" aria-labelledby="recent-title">
@@ -409,7 +421,7 @@ footer .attr{margin:2px 0 6px;font-size:13.5px;line-height:1.5;color:#64748b;}
 
       <section class="helpbox">
         <h2>이렇게 쓰세요</h2>
-        <p>· 영어 단어 하나만 넣어도 되고, <strong>how much is this</strong>처럼 짧은 문장도 됩니다.</p>
+        <p>· 영어만 넣어 주세요. 영어 단어 하나만 넣어도 되고, <strong>how much is this</strong>처럼 짧은 문장도 됩니다. 문장(2단어 이상)은 뜻 번역도 함께 보여 드려요.</p>
         <p>· 큰 초록 글씨가 <strong>한글로 읽는 소리</strong>, 그 아래가 <strong>짧은 뜻</strong>이에요.</p>
         <p>· <strong>소리 듣기</strong>를 누르면 원어민 발음으로 읽어 줍니다. <strong>천천히</strong>를 켜면 더 느리게 들려요.</p>
       </section>
@@ -417,16 +429,29 @@ footer .attr{margin:2px 0 6px;font-size:13.5px;line-height:1.5;color:#64748b;}
 
     <div id="panel-koen" role="tabpanel" aria-labelledby="tab-koen" hidden>
       <form id="form-ko" class="card" role="search" autocomplete="off">
-        <label class="field-label" for="q-ko">한글 단어나 자주 쓰는 표현</label>
+        <label class="field-label sr-only" for="q-ko">한글 단어나 자주 쓰는 표현</label>
         <div class="inrow">
           <input id="q-ko" name="q-ko" type="search" inputmode="text" enterkeyhint="search"
                  autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
                  placeholder="예: 안녕하세요, 물, 일정" aria-describedby="q-ko-help">
           <button id="btn-clear-ko" type="button" aria-label="입력 지우기">✕</button>
         </div>
-        <p id="q-ko-help" class="note" style="color:#475569">한글 단어·표현을 넣으면 <strong>영어 표현</strong>과 <strong>한글 발음</strong>을 함께 보여 드려요. 문장은 번역도 함께.</p>
+        <p id="q-ko-help" class="q-help">한글 단어·표현 → 영어 표현과 한글 발음</p>
         <button class="go" type="submit">영어 표현 찾기</button>
+      </form>
 
+      <section id="result-ko" class="revresult" aria-live="polite" hidden>
+        <p class="rev-summary" id="rev-summary"></p>
+        <ol class="revlist" id="rev-list"></ol>
+        <p class="rev-empty" id="rev-empty" hidden></p>
+        <p class="rev-more" id="rev-more" hidden></p>
+      </section>
+
+      <!-- 2026-12-30: 안내 문구·예시는 결과 카드 아래로 — 답이 먼저 보이게 -->
+      <p class="rev-honest" id="rev-honest">단어·자주 쓰는 표현은 사전에서 찾아요 (2단어 이상 문장은 무료 번역으로 보여 드려요)</p>
+
+      <section class="chips-wrap" aria-labelledby="chips-ko-title">
+        <h2 class="chips-title" id="chips-ko-title">자주 찾는 표현 — 누르면 바로 찾아요</h2>
         <div class="chips" id="chips-ko" role="group" aria-label="자주 찾는 표현">
           <button class="chip" type="button" data-word="안녕하세요">안녕하세요</button>
           <button class="chip" type="button" data-word="감사합니다">감사합니다</button>
@@ -439,20 +464,11 @@ footer .attr{margin:2px 0 6px;font-size:13.5px;line-height:1.5;color:#64748b;}
           <button class="chip" type="button" data-word="예약">예약</button>
           <button class="chip" type="button" data-word="도움">도움</button>
         </div>
-      </form>
-
-      <p class="rev-honest" id="rev-honest">단어·자주 쓰는 표현은 사전에서 찾아요 (2단어 이상 문장은 무료 번역으로 보여 드려요)</p>
-
-      <section id="result-ko" class="revresult" aria-live="polite" hidden>
-        <p class="rev-summary" id="rev-summary"></p>
-        <ol class="revlist" id="rev-list"></ol>
-        <p class="rev-empty" id="rev-empty" hidden></p>
-        <p class="rev-more" id="rev-more" hidden></p>
       </section>
 
       <section class="helpbox">
         <h2>이렇게 쓰세요</h2>
-        <p>· <strong>안녕하세요</strong>, <strong>얼마예요</strong>, <strong>일정</strong>처럼 한글 단어·표현을 넣으면 영어 표현과 한글 발음을 함께 보여 드려요.</p>
+        <p>· 한글 단어·표현을 넣으면 <strong>영어 표현</strong>과 <strong>한글 발음</strong>을 함께 보여 드려요. 문장은 번역도 함께. <strong>안녕하세요</strong>, <strong>얼마예요</strong>, <strong>일정</strong>처럼 넣어 보세요.</p>
         <p>· 정확히 맞는 표현이 먼저, 그다음에 비슷한 단어가 이어져요.</p>
         <p>· 카드의 <strong>🔊 듣기</strong>·<strong>🐢 천천히</strong>로 영어 소리를 듣고, <strong>📋 복사</strong>로 영어와 한글 발음을 복사해요.</p>
       </section>
@@ -960,6 +976,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = PhonEngine
   var $ko = document.getElementById('r-ko');
   var $mean = document.getElementById('r-mean');
   var $note = document.getElementById('note');
+  var $actionsMain = document.getElementById('actions-main');
   var $wordsBox = document.getElementById('words-box');
   var $wordsList = document.getElementById('words-list');
   var $speak = document.getElementById('btn-speak');
@@ -1246,6 +1263,25 @@ if (typeof module !== 'undefined' && module.exports) module.exports = PhonEngine
   }
 
   /* ------------------------------------------------------- 변환·표시 */
+  /* 결과 카드가 화면 안에 온전히 보이지 않을 때만 부드럽게 끌어올린다(2026-12-30).
+     · 엔터·검색 버튼·예시 칩·최근 기록처럼 사용자가 직접 찾았을 때만 부른다
+     · 타이핑(한글 조합) 중에는 부르지 않는다 — 조합이 깨지거나 덜컥거리지 않게
+     · 헤더·입력창·결과 카드가 이미 한 화면에 온전히 들어오면 스크롤하지 않는다
+     · 카드 아래가 화면 밖으로 잘리면 카드 상단을 화면 맨 위(8px)에 맞춘다 */
+  function revealResult(el) {
+    if (!el || el.hidden) return;
+    var raf = window.requestAnimationFrame || function (f) { return setTimeout(f, 16); };
+    raf(function () {
+      if (el.hidden) return;
+      var vv = window.visualViewport;
+      var vh = (vv && vv.height) ? vv.height : window.innerHeight;
+      var r = el.getBoundingClientRect();
+      if (r.top >= 0 && r.bottom <= vh) return;
+      try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      catch (e) { el.scrollIntoView(true); }
+    });
+  }
+
   function convert(raw) {
     var text = String(raw || '').trim();
     if (!text) {
@@ -1334,7 +1370,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = PhonEngine
     $wordsBox.hidden = words.length <= 1;
 
     $result.hidden = false;
-    $result.scrollIntoView({ block: 'nearest' });
+    revealResult($result);
   }
 
   /* ------------------------------------------------------- 소리 듣기 */
@@ -1409,7 +1445,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = PhonEngine
       $resultKo.insertBefore($trbox, $revList);
       $resultKo.appendChild($trMore);
     } else {
-      $result.insertBefore($trbox, $wordsBox);
+      // 번역 카드는 발음·뜻 바로 아래, 버튼 줄 위에 놓는다(답을 먼저 보여 주려고)
+      $result.insertBefore($trbox, $actionsMain);
       $result.appendChild($trMore);
     }
   }
@@ -1780,6 +1817,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = PhonEngine
     var res = reverseSearch(text);
     renderReverse(res, text);
     koTranslateFlow(text, res, !!fromTyping);
+    // 타자 중 자동 검색(fromTyping)에서는 스크롤하지 않는다
+    if (!fromTyping) revealResult($resultKo);
   }
 
   // 카드 안 버튼(듣기·천천히·복사) — 한 곳에서 처리
