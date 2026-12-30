@@ -226,6 +226,40 @@ details.words .w-meaning.none{color:#f0c48b;}
 .rev-empty{margin:0;padding:14px 16px;border-radius:16px;background:#fff;border:2px solid var(--line-soft);font-size:18px;font-weight:800;color:var(--ink2);line-height:1.5;}
 .rev-more{margin:10px 4px 0;font-size:16px;line-height:1.5;color:var(--muted);}
 
+/* ── 문장 번역 (결과 영역 안에만 나온다 · 평소 단어 화면은 그대로) ── */
+.tr{margin-top:14px;padding:13px 12px 12px;border-radius:16px;background:#182a4a;border:2px solid #33486e;}
+.tr-top{display:flex;flex-wrap:wrap;align-items:center;gap:7px;}
+.tr-label{display:inline-block;padding:3px 10px 4px;border-radius:999px;background:var(--amber);color:#0d1b35;font-size:15.5px;font-weight:900;line-height:1.3;}
+.tr-dir{font-size:15.5px;font-weight:800;color:#c3cfe4;}
+.tr-src{margin:8px 0 0;font-size:16.5px;line-height:1.4;font-weight:700;color:#c9d6ee;overflow-wrap:anywhere;}
+.tr-result{margin:8px 0 0;font-size:30px;line-height:1.3;font-weight:900;color:#ffffff;letter-spacing:-0.005em;overflow-wrap:anywhere;}
+.tr[data-long="1"] .tr-result{font-size:26px;}
+.tr[data-long="2"] .tr-result{font-size:22px;}
+.tr-state{margin:8px 0 0;font-size:16.5px;line-height:1.5;font-weight:800;color:#ffd9a8;}
+.tr-state.loading{color:#c3cfe4;font-weight:700;}
+.tr-actions{margin-top:12px;gap:8px;}
+.tr-actions .act{font-size:18px;min-height:56px;padding:8px 10px;flex:1 1 100%;}
+.tr-ext{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.tr-link{
+  flex:1 1 42%;display:inline-flex;align-items:center;justify-content:center;min-height:50px;
+  padding:8px 8px;border:2px solid #40587f;border-radius:14px;background:transparent;color:#dfe8f8;
+  font-size:16px;font-weight:800;line-height:1.25;text-align:center;text-decoration:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.tr-link:active{background:#233759;}
+.tr-note{margin:10px 0 0;font-size:14.5px;line-height:1.45;color:#b6c5de;}
+/* 아는 단어 하나만 찾았을 때 — 결과 카드 맨 아래 작은 버튼 */
+.tr-more{
+  display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin-top:10px;padding:6px 10px;
+  border:2px dashed #40587f;border-radius:13px;background:transparent;color:#c3cfe4;
+  font:inherit;font-size:16px;font-weight:800;line-height:1.25;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.tr-more:active{background:#233759;}
+/* 한글 → 영어 탭 결과 영역(밝은 바탕)에 들어갈 때 */
+#result-ko .tr-more{color:#334155;border-color:#94a3b8;background:#fff;}
+#result-ko .tr-more:active{background:#e8efff;}
+
 /* ── 최근 검색 ─────────────────────────── */
 .recent{margin-top:20px;}
 .recent h2{margin:0 0 8px;font-size:19px;font-weight:900;color:var(--ink2);}
@@ -280,6 +314,8 @@ footer .attr{margin:2px 0 6px;font-size:13.5px;line-height:1.5;color:#64748b;}
   .rcard .act{flex:1 1 28%;font-size:15.5px;min-height:52px;}
   .rcard .r-en2{font-size:27px;}
   .rcard .r-ko2{font-size:34px;}
+  .tr-result{font-size:27px;}
+  .tr-link{flex:1 1 100%;}
 }
 
 </style>
@@ -291,7 +327,7 @@ footer .attr{margin:2px 0 6px;font-size:13.5px;line-height:1.5;color:#64748b;}
 
   <header>
     <h1>영어 발음 한글</h1>
-    <p class="lead"><strong>영어 → 한글 발음</strong>과 <strong>한글 → 영어 표현</strong>을<br>한 화면에서. 뜻과 소리 듣기도 함께 됩니다. 인터넷 없이 무료.</p>
+    <p class="lead"><strong>영어 → 한글 발음</strong>과 <strong>한글 → 영어 표현</strong>을<br>한 화면에서. 뜻·소리 듣기·문장 번역까지 함께 됩니다. 단어 찾기는 인터넷 없이도 무료.</p>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="찾는 방향">
@@ -309,7 +345,7 @@ footer .attr{margin:2px 0 6px;font-size:13.5px;line-height:1.5;color:#64748b;}
                  placeholder="예: good morning" aria-describedby="q-help">
           <button id="btn-clear" type="button" aria-label="입력 지우기">✕</button>
         </div>
-        <p id="q-help" class="note" style="color:#475569">영어만 넣어 주세요. 띄어쓰기로 짧은 문장도 됩니다.</p>
+        <p id="q-help" class="note" style="color:#475569">영어만 넣어 주세요. 문장(2단어 이상)은 뜻 번역도 함께 보여 드려요.</p>
         <button class="go" type="submit">한글로 바꾸기</button>
 
         <div class="chips" id="chips-en" role="group" aria-label="예시 표현">
@@ -337,10 +373,32 @@ footer .attr{margin:2px 0 6px;font-size:13.5px;line-height:1.5;color:#64748b;}
 
         <div id="note"></div>
 
+        <!-- 문장 번역 — 문장(2단어 이상)·사전에 없는 말일 때만 결과 영역 안에 보인다 -->
+        <div class="tr" id="trbox" hidden>
+          <div class="tr-top">
+            <span class="tr-label">🌐 문장 번역</span>
+            <span class="tr-dir" id="tr-dir"></span>
+          </div>
+          <p class="tr-src" id="tr-src"></p>
+          <p class="tr-result" id="tr-result" hidden></p>
+          <p class="tr-state" id="tr-state" hidden></p>
+          <div class="actions tr-actions" id="tr-actions" hidden>
+            <button class="act" id="btn-tr-copy" type="button">📋 번역 결과 복사</button>
+            <button class="act" id="btn-tr-speak" type="button">🔊 듣기</button>
+          </div>
+          <div class="tr-ext">
+            <a class="tr-link" id="lnk-google" target="_blank" rel="noopener noreferrer">구글 번역에서 열기</a>
+            <a class="tr-link" id="lnk-papago" target="_blank" rel="noopener noreferrer">파파고에서 열기</a>
+          </div>
+          <p class="tr-note">온라인일 때 무료 번역(MyMemory)으로 불러오며, 일일 요청 제한이 있을 수 있습니다.</p>
+        </div>
+
         <details class="words" id="words-box" hidden>
           <summary>단어별로 보기</summary>
           <ul id="words-list"></ul>
         </details>
+
+        <button class="tr-more" id="btn-tr-more" type="button" hidden>🌐 문장 번역</button>
       </section>
 
       <section class="recent" aria-labelledby="recent-title">
@@ -366,7 +424,7 @@ footer .attr{margin:2px 0 6px;font-size:13.5px;line-height:1.5;color:#64748b;}
                  placeholder="예: 안녕하세요, 물, 일정" aria-describedby="q-ko-help">
           <button id="btn-clear-ko" type="button" aria-label="입력 지우기">✕</button>
         </div>
-        <p id="q-ko-help" class="note" style="color:#475569">한글 단어·표현을 넣으면 <strong>영어 표현</strong>과 <strong>한글 발음</strong>을 함께 보여 드려요.</p>
+        <p id="q-ko-help" class="note" style="color:#475569">한글 단어·표현을 넣으면 <strong>영어 표현</strong>과 <strong>한글 발음</strong>을 함께 보여 드려요. 문장은 번역도 함께.</p>
         <button class="go" type="submit">영어 표현 찾기</button>
 
         <div class="chips" id="chips-ko" role="group" aria-label="자주 찾는 표현">
@@ -383,7 +441,7 @@ footer .attr{margin:2px 0 6px;font-size:13.5px;line-height:1.5;color:#64748b;}
         </div>
       </form>
 
-      <p class="rev-honest" id="rev-honest">단어·자주 쓰는 표현 기준이에요 (긴 자유 문장 번역은 미지원)</p>
+      <p class="rev-honest" id="rev-honest">단어·자주 쓰는 표현은 사전에서 찾아요 (2단어 이상 문장은 무료 번역으로 보여 드려요)</p>
 
       <section id="result-ko" class="revresult" aria-live="polite" hidden>
         <p class="rev-summary" id="rev-summary"></p>
@@ -406,7 +464,7 @@ footer .attr{margin:2px 0 6px;font-size:13.5px;line-height:1.5;color:#64748b;}
   <footer>
     <p>발음 사전: CMU Pronouncing Dictionary (Carnegie Mellon University, BSD 라이선스) 35,049단어 · 예외 보정 397개 · 뜻 20,260개 (직접 작성 774 + 공개 사전 19,486) · 한글→영어 표현 직접 작성 155개</p>
     <p class="attr">뜻 데이터: <a href="https://www.npmjs.com/package/@langle/en-ko" target="_blank" rel="noopener">@langle/en-ko</a> (CC BY-SA 4.0) · <a href="https://kaikki.org/kowiktionary/" target="_blank" rel="noopener">한국어 위키낱말사전 추출</a> (kaikki.org, CC BY-SA 4.0) · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">라이선스</a></p>
-    <p>이 화면은 인터넷 연결 없이 휴대폰 안에서만 동작합니다. 입력한 영어·한글은 어디로도 보내지 않아요.</p>
+    <p>단어 검색·발음은 인터넷 연결 없이 휴대폰 안에서만 동작합니다. 문장 번역을 눌렀을 때만 입력한 문장이 무료 번역 서비스(MyMemory)로 전송돼요. 구글·파파고 버튼은 새 창에서 해당 사이트로 열립니다.</p>
   </footer>
 </div>
 
@@ -942,20 +1000,22 @@ if (typeof module !== 'undefined' && module.exports) module.exports = PhonEngine
     return '';
   }
 
-  /* 문장을 en-US 음성으로 읽어 준다 (느리게 = rate 0.62) */
-  function speakText(text, slow) {
+  /* 문장을 음성으로 읽어 준다 (느리게 = rate 0.62). lang 기본값 en-US */
+  function speakText(text, slow, lang) {
     if (!text) return;
     if (!('speechSynthesis' in window)) {
       toast('이 브라우저는 소리 읽기를 지원하지 않아요');
       return;
     }
+    var useLang = lang || 'en-US';
     window.speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(text);
-    u.lang = 'en-US';
+    u.lang = useLang;
     u.rate = slow ? 0.62 : 0.95;
     var voices = window.speechSynthesis.getVoices() || [];
+    var re = new RegExp('^' + useLang.slice(0, 2) + '[-_]' + useLang.slice(3, 5), 'i');
     for (var i = 0; i < voices.length; i++) {
-      if (/^en[-_]US/i.test(voices[i].lang)) { u.voice = voices[i]; break; }
+      if (re.test(voices[i].lang)) { u.voice = voices[i]; break; }
     }
     window.speechSynthesis.speak(u);
   }
@@ -981,6 +1041,207 @@ if (typeof module !== 'undefined' && module.exports) module.exports = PhonEngine
         document.body.removeChild(ta);
         done(!!ok);
       } catch (e) { done(false); }
+    }
+  }
+
+  /* ==========================================================================
+     문장 번역 — 무료 공개 API(MyMemory) + 구글·파파고 바로가기 (0원)
+       · 문장(ㅤ 사이 2단어 이상)이나 사전에 없는 말을 찾으면 결과 영역 안에 자동으로 보여 준다
+       · 아는 단어 하나만 찾았을 때는 결과 카드 맨 아래 작은 「🌐 문장 번역」 버튼만 둔다(평소 화면 그대로)
+       · 실패(오프라인·한도·응답 오류)해도 콘솔 오류 없이 안내 문구 + 외부 번역 링크 유지
+     ========================================================================== */
+  var $trbox = document.getElementById('trbox');
+  var $trDir = document.getElementById('tr-dir');
+  var $trSrc = document.getElementById('tr-src');
+  var $trResult = document.getElementById('tr-result');
+  var $trState = document.getElementById('tr-state');
+  var $trActions = document.getElementById('tr-actions');
+  var $btnTrCopy = document.getElementById('btn-tr-copy');
+  var $btnTrSpeak = document.getElementById('btn-tr-speak');
+  var $lnkGoogle = document.getElementById('lnk-google');
+  var $lnkPapago = document.getElementById('lnk-papago');
+  var $trMore = document.getElementById('btn-tr-more');
+
+  var TR_API = 'https://api.mymemory.translated.net/get';
+  var TR_ERR = '지금 무료 번역 한도 또는 연결 문제로 자동 번역을 불러오지 못했어요. 아래 구글/파파고 버튼으로 바로 확인해 보세요.';
+  var TR_LABEL = { 'en-ko': '영어 → 한국어', 'ko-en': '한국어 → 영어' };
+  var trCache = {};          // dir|text → 번역 결과 (같은 문장은 다시 부르지 않는다)
+  var trSeq = 0;             // 늦게 도착한 옛 응답을 버리기 위한 번호
+  var trCtrl = null;         // 진행 중 요청(AbortController)
+  var trTimer = null;        // 한글 탭 타자 중 대기 타이머
+  var trCur = { text: '', dir: '', status: 'idle', result: '', ok: false };
+
+  function currentTab() {
+    return (document.getElementById('tab-koen').getAttribute('aria-selected') === 'true') ? 'koen' : 'enko';
+  }
+
+  /* 입력 글자로 방향을 정한다 (한글만 → ko-en, 영문만 → en-ko, 센섞임 → 현재 탭 기준) */
+  function detectDir(text) {
+    var hasKo = /[가-힣]/.test(text), hasEn = /[A-Za-z]/.test(text);
+    if (hasKo && !hasEn) return 'ko-en';
+    if (hasEn && !hasKo) return 'en-ko';
+    return currentTab() === 'koen' ? 'ko-en' : 'en-ko';
+  }
+
+  /* 외부 번역 바로가기 링크 2개 (항상 사용 가능 · 새 창으로 문장이 그대로 채워져 열린다) */
+  function trSetLinks(text, dir) {
+    var sl = dir === 'ko-en' ? 'ko' : 'en';
+    var tl = dir === 'ko-en' ? 'en' : 'ko';
+    var enc = encodeURIComponent(text);
+    $lnkGoogle.href = 'https://translate.google.com/?sl=' + sl + '&tl=' + tl + '&text=' + enc + '&op=translate';
+    $lnkPapago.href = 'https://papago.naver.com/?sk=' + sl + '&tk=' + tl + '&st=' + enc;
+  }
+
+  function decodeEntities(s) {
+    if (s.indexOf('&') < 0) return s;
+    var ta = document.createElement('textarea');
+    ta.innerHTML = s;
+    return ta.value;
+  }
+
+  function trAbort() {
+    if (trTimer) { clearTimeout(trTimer); trTimer = null; }
+    if (trCtrl) { try { trCtrl.abort(); } catch (e) {} trCtrl = null; }
+  }
+
+  /* 번역 블록·버튼 모두 숨김 (탭 전환·입력 지우기) */
+  function trHide() {
+    trAbort();
+    trSeq++;
+    $trbox.hidden = true;
+    $trMore.hidden = true;
+    trCur = { text: '', dir: '', status: 'idle', result: '', ok: false };
+  }
+
+  function trShowBox(text, dir) {
+    $trMore.hidden = true;
+    $trbox.hidden = false;
+    $trbox.setAttribute('data-long', '0');
+    $trDir.textContent = TR_LABEL[dir] || '';
+    $trSrc.textContent = text;
+    trSetLinks(text, dir);
+  }
+
+  /* 아는 단어 하나 — 평소 화면 그대로 두고 작은 버튼만 */
+  function trShowMore(text) {
+    trAbort();
+    trSeq++;
+    $trbox.hidden = true;
+    $trMore.hidden = false;
+    trCur = { text: text, dir: '', status: 'idle', result: '', ok: false };
+  }
+
+  function trSetLoading() {
+    $trResult.hidden = true;
+    $trActions.hidden = true;
+    $trState.hidden = false;
+    $trState.className = 'tr-state loading';
+    $trState.textContent = '번역을 불러오는 중…';
+  }
+
+  function trShowError() {
+    $trResult.hidden = true;
+    $trActions.hidden = true;
+    $trState.hidden = false;
+    $trState.className = 'tr-state';
+    $trState.textContent = TR_ERR;
+    trCur.status = 'error'; trCur.ok = false;
+  }
+
+  function trShowResult(text) {
+    trCur.status = 'done'; trCur.ok = true; trCur.result = text;
+    $trState.hidden = true;
+    $trState.textContent = '';
+    $trResult.textContent = text;
+    $trResult.hidden = false;
+    $trActions.hidden = false;
+    var len = text.length;
+    $trbox.setAttribute('data-long', len >= 60 ? '2' : (len >= 30 ? '1' : '0'));
+  }
+
+  /* 번역 요청 — 성공·실패를 모두 화면 안에서만 처리한다(콘솔 오류 없음) */
+  function trRequest(text, dir) {
+    text = String(text || '').trim();
+    if (!text) return;
+    if (trTimer) { clearTimeout(trTimer); trTimer = null; }
+    var key = dir + '|' + text;
+    trShowBox(text, dir);
+    trCur.text = text; trCur.dir = dir;
+    if (trCache[key] !== undefined) { trShowResult(trCache[key]); return; }
+    trSetLoading();
+    trCur.status = 'loading'; trCur.ok = false;
+
+    if (trCtrl) { try { trCtrl.abort(); } catch (e) {} trCtrl = null; }
+    var mySeq = ++trSeq;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) { trShowError(); return; }
+
+    var langpair = dir === 'ko-en' ? 'ko|en' : 'en|ko';
+    var url = TR_API + '?q=' + encodeURIComponent(text) + '&langpair=' + encodeURIComponent(langpair);
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = null;
+    function done(ok, val) {
+      if (timer) clearTimeout(timer);
+      if (mySeq !== trSeq) return;   // 그 사이 다른 검색이 들어오면 버린다
+      trCtrl = null;
+      if (ok) { trCache[key] = val; trShowResult(val); }
+      else { trShowError(); }
+    }
+    if (ctrl) {
+      trCtrl = ctrl;
+      timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 12000);
+    }
+    var opts = ctrl ? { signal: ctrl.signal } : {};
+    fetch(url, opts).then(function (res) {
+      if (!res.ok) throw new Error('http ' + res.status);
+      return res.json();
+    }).then(function (j) {
+      var st = j && j.responseStatus;
+      var tr = j && j.responseData && j.responseData.translatedText;
+      var okStatus = (st === 200 || st === '200');
+      if (!okStatus || !tr || (j && j.quotaFinished) || /MYMEMORY WARNING/i.test(String(tr))) {
+        done(false); return;
+      }
+      var out = decodeEntities(String(tr)).replace(/\s+/g, ' ').trim();
+      if (!out) { done(false); return; }
+      done(true, out);
+    }).catch(function () {
+      done(false);
+    });
+  }
+
+  /* 영어 → 한글 탭: 문장(2단어 이상)이나 사전에 없는 말이면 자동, 아는 단어면 작은 버튼만 */
+  function enTranslateFlow(shown, norm, result) {
+    if (!/[A-Za-z0-9가-힣]/.test(shown)) { trHide(); return; }
+    var tokens = shown.split(/\s+/).filter(function (t) { return t; });
+    var allKnown = !!(result && result.words && result.words.length) &&
+                   result.words.every(function (w) { return w.source !== 'rule'; });
+    var known = !!meaningOf(norm) || !!overrides[norm] || allKnown;
+    if (tokens.length >= 2 || !known) {
+      trRequest(shown, detectDir(shown));
+    } else {
+      trShowMore(shown);
+    }
+  }
+
+  /* 한글 → 영어 탭: 문장(2단어 이상)이나 못 찾은 말이면 자동, 아는 단어면 작은 버튼만 */
+  function koTranslateFlow(text, res, fromTyping) {
+    text = String(text || '').replace(/\s+/g, ' ').trim();
+    if (!koNorm(text)) { trHide(); return; }
+    var tokens = text.split(/\s+/).filter(function (t) { return t; });
+    var isSentence = tokens.length >= 2;
+    var known = !!(res && res.items && res.items.length);
+    if (!isSentence && known) { trShowMore(text); return; }
+    var dir = 'ko-en';
+    trShowBox(text, dir);
+    if (fromTyping) {
+      // 타자 중에는 잠시 멈출 때까지 기다렸다가 부른다 (글자마다 요청하지 않게)
+      trAbort();
+      trSeq++;
+      trCur.text = text; trCur.dir = dir;
+      trSetLoading();
+      trTimer = setTimeout(function () { trTimer = null; trRequest(text, dir); }, 700);
+    } else {
+      trRequest(text, dir);
     }
   }
 
@@ -1010,6 +1271,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = PhonEngine
       $ko.textContent = '한글로 바꿀 수 없어요';
       $mean.textContent = '모음(a·e·i·o·u)이 있는 영어 단어를 넣어 주세요.';
       $mean.classList.add('none');
+      enTranslateFlow(shown, norm, result);
       return;
     }
 
@@ -1021,6 +1283,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = PhonEngine
 
     render(shown, ko, mean, wordMeans);
     saveRecent(shown, ko);
+    enTranslateFlow(shown, norm, result);
   }
 
   function render(en, ko, mean, words) {
@@ -1140,6 +1403,17 @@ if (typeof module !== 'undefined' && module.exports) module.exports = PhonEngine
   var $panelEnko = document.getElementById('panel-enko');
   var $panelKoen = document.getElementById('panel-koen');
 
+  /* 번역 블록은 지금 보이는 탭의 결과 영역 안으로 옮겨 끼운다 */
+  function placeTranslateNodes(koen) {
+    if (koen) {
+      $resultKo.insertBefore($trbox, $revList);
+      $resultKo.appendChild($trMore);
+    } else {
+      $result.insertBefore($trbox, $wordsBox);
+      $result.appendChild($trMore);
+    }
+  }
+
   function setTab(which) {
     var koen = which === 'koen';
     $tabEnko.setAttribute('aria-selected', koen ? 'false' : 'true');
@@ -1148,6 +1422,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = PhonEngine
     $tabKoen.setAttribute('tabindex', koen ? '0' : '-1');
     $panelEnko.hidden = koen;
     $panelKoen.hidden = !koen;
+    placeTranslateNodes(koen);
+    trHide();
     fitButtons();
     if (koen) $qKo.focus(); else $q.focus();
   }
@@ -1494,7 +1770,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = PhonEngine
     }
   }
 
-  function runKoSearch(raw) {
+  function runKoSearch(raw, fromTyping) {
     var text = String(raw || '').trim();
     if (!text) {
       toast('한글을 먼저 입력해 주세요');
@@ -1503,6 +1779,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = PhonEngine
     }
     var res = reverseSearch(text);
     renderReverse(res, text);
+    koTranslateFlow(text, res, !!fromTyping);
   }
 
   // 카드 안 버튼(듣기·천천히·복사) — 한 곳에서 처리
@@ -1551,9 +1828,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = PhonEngine
     if (koenTimer) clearTimeout(koenTimer);
     koenTimer = setTimeout(function () {
       var v = $qKo.value.trim();
-      if (!v) { $resultKo.hidden = true; return; }
+      if (!v) { $resultKo.hidden = true; trHide(); return; }
       if (isLatinOnly(v)) return;   // 영문만 — 찾기 버튼을 누르면 영어 → 한글 탭으로 넘어간다
-      runKoSearch(v);
+      runKoSearch(v, true);
     }, 260);
   }
 
@@ -1577,6 +1854,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = PhonEngine
     $resultKo.hidden = true;
     $revList.innerHTML = '';
     lastRevItems = [];
+    trHide();
     $qKo.focus();
   });
 
@@ -1616,6 +1894,25 @@ if (typeof module !== 'undefined' && module.exports) module.exports = PhonEngine
     if (lastResult) speak();
   });
   $copy.addEventListener('click', copyKo);
+
+  /* 문장 번역 — 작은 버튼·복사·듣기 */
+  $trMore.addEventListener('click', function () {
+    var text = trCur.text || ($q.value || '').trim();
+    if (!text) return;
+    trRequest(text, detectDir(text));
+  });
+  $btnTrCopy.addEventListener('click', function () {
+    var t = $trResult.textContent || '';
+    if (!t) return;
+    copyText(t, function (ok) {
+      toast(ok ? '번역 결과를 복사했어요' : '복사가 안 돼요. 길게 눌러 복사해 주세요');
+    });
+  });
+  $btnTrSpeak.addEventListener('click', function () {
+    var t = $trResult.textContent || '';
+    if (!t) return;
+    speakText(t, false, trCur.dir === 'ko-en' ? 'en-US' : 'ko-KR');
+  });
 
   if ('speechSynthesis' in window) {
     // 음성 목록이 늦게 오는 브라우저 대비

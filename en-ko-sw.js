@@ -5,9 +5,13 @@
  *   - 온라인이면 항상 새 파일을 받아 캐시를 바꿔치기한다 → 배포 즉시 최신 내용, 업데이트가 꼬이지 않음
  *   - 오프라인이면 마지막으로 받아 둔 캐시로 화면을 연다
  *   - 다른 계산기 페이지·외부 요청(글꼴·통계)은 가로채지 않는다
- * 수정한 뒤에는 아래 VERSION 을 en-ko-v2 처럼 올린다. 예전 캐시는 activate 에서 지워진다.
+ * 수정한 뒤에는 아래 VERSION 을 올린다(예: en-ko-v3). 예전 캐시는 activate 에서 지워진다.
+ *
+ * 2026-12-30 문장 번역 추가: api.mymemory.translated.net 요청은 캐시하지 않고 네트워크로 그대로 보낸다(fetch 이벤트에서 손대지 않음).
+ * 오프라인일 때도 그 요청은 브라우저가 실패 처리하고, 페이지 쪽에서 안내 문구로 던져 준다.
  */
-var VERSION = 'en-ko-v2';
+var VERSION = 'en-ko-v3';
+var TRANSLATE_HOST = 'api.mymemory.translated.net';   // 무료 번역 API — 캐시 금지 · 네트워크 패스스루
 var PRECACHE = [
   './en-ko.html',
   './en-ko-manifest.json',
@@ -63,6 +67,8 @@ self.addEventListener('fetch', function (event) {
   if (req.method !== 'GET') return;
   var url;
   try { url = new URL(req.url); } catch (e) { return; }
+  // 외부 무료 번역 API 는 캐시에 넣지 않고 브라우저가 네트워크로 바로 보내게 둔다(respondWith 안 함)
+  if (url.hostname === TRANSLATE_HOST) return;
   var key = cacheKeyOf(url);
   if (!key) return;   // en-ko 밖의 요청은 브라우저가 그대로 처리
 
