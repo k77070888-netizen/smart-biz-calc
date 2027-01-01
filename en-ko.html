@@ -1567,7 +1567,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = PhonEngine
     placeTranslateNodes(koen);
     trHide();
     fitButtons();
-    if (koen) $qKo.focus(); else $q.focus();
+    if (koen) {
+      $qKo.focus();
+      // 한글 탭을 열면 역인덱스(뜻 20,526개 · 발음 35,213개)를 미리 만들어 둔다 — 첫 검색이 바로 뜨도록
+      if (!revIndex) setTimeout(function () { try { prepareReverse(); } catch (e) {} }, 0);
+    } else {
+      $q.focus();
+    }
   }
 
   /* ── 주요 버튼 글자를 한 줄에 맞춘다 ───────────────────────────
